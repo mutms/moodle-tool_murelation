@@ -28,13 +28,13 @@ defined('MOODLE_INTERNAL') || die();
 
 /** @var stdClass $plugin */
 $plugin->component = 'tool_murelation';
-$plugin->version = 2026112653;
+$plugin->version = 2026120453;
 $plugin->requires = 2024100700;
 $plugin->supported = [503, 503];
 
-$plugin->release = 'v5.3.1.00';
+$plugin->release = 'v5.3.2.00';
 
 $plugin->dependencies = [
-    'tool_mulib' => 2026112553,
-    'tool_mureport' => 2026112653,
+    'tool_mulib' => 2026120453,
+    'tool_mureport' => 2026120453,
 ];
