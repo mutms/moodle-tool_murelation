@@ -107,7 +107,7 @@ final class framework_teams extends system_report {
     #[\Override]
     protected function define_columns(string $selector): array {
         $columns = parent::define_columns($selector);
-        if ($this->is_inspectmode()) {
+        if ($this->is_definition_only()) {
             return $columns;
         }
         $framework = $this->get_framework();

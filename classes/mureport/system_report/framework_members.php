@@ -122,7 +122,7 @@ final class framework_members extends system_report {
      * @return array id => column
      */
     private function define_identity_columns(): array {
-        if ($this->is_inspectmode()) {
+        if ($this->is_definition_only()) {
             $title = new lang_string('identityfields', 'tool_mureport');
             return [new column('auser', 'identityfields', $title, column::TYPE_PLACEHOLDER)];
         }
@@ -139,7 +139,7 @@ final class framework_members extends system_report {
             return $this->define_identity_columns();
         }
         $columns = parent::define_columns($selector);
-        if ($this->is_inspectmode()) {
+        if ($this->is_definition_only()) {
             return $columns;
         }
         $framework = $this->get_framework();
