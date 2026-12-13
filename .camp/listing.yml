@@ -7,12 +7,36 @@
 #   description: |
 #     What the plugin does, and who it is for.
 name: Supervisors and teams
-summary: Structured supervisor-subordinate relationships for standard Moodle™ LMS installations — fully open source under GPL 3.0, with no restrictions on commercial use. Part of the MuTMS suite.
+summary: Supervisor-subordinate relationships and named teams with role assignments and team cohorts. Part of the MuTMS suite.
+description: |
+  Defines relationships between users in Moodle™ LMS — managers and employees, mentors
+  and mentees, teachers and classes — for use in reports, notifications and approvals.
+
+  - Supervisors mode with one supervisor per subordinate, or Teams mode with named teams
+  - Any number of frameworks, each with its own titles, visibility and management settings
+  - Supervisor roles assigned automatically in the subordinate's user context
+  - Optional team cohorts kept in sync with team members
+  - Management delegated to cohorts of managers, multi-tenancy aware
+
+  Part of the [MuTMS suite](https://github.com/mutms) of open source plugins for Moodle™ LMS,
+  commercial support is available.
+screenshots:
+  - path: .camp/screenshots/frameworks.png
+    caption: Relation frameworks in Supervisors and Teams modes
+  - path: .camp/screenshots/subordinates.png
+    caption: Employees and their line managers in a Supervisors mode framework
+  - path: .camp/screenshots/teams.png
+    caption: Teams in a Teams mode framework
+  - path: .camp/screenshots/team.png
+    caption: Team details with team members and their positions
+  - path: .camp/screenshots/profile.png
+    caption: Supervisors and teams of a user shown in the user profile
 # Disclosure labels — all that apply:
 #   fully-free | freemium | paid-service | external-account
 #   donation-supported | commercial-support-available
 labels:
   - fully-free
+  - commercial-support-available
 links:
   docs: https://github.com/mutms/moodle-tool_murelation#readme
   issues: https://github.com/mutms/moodle-tool_murelation/issues
