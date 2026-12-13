@@ -6,7 +6,9 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 
 ## [Unreleased](https://github.com/mutms/moodle-tool_murelation/compare/v4.5.17.01...MOODLE_405_STABLE)
 
-- No changes
+### Fixed
+
+- removing of allowed tenant from a framework removed it from all other frameworks too
 
 ## [v4.5.17.01](https://github.com/mutms/moodle-tool_murelation/compare/v4.5.16.01...v4.5.17.01) - 2026-12-04
 
