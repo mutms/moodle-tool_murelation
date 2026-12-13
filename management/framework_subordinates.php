@@ -58,7 +58,7 @@ $report->init_page($pageurl);
 $title = format_string($framework->subordinatestitle);
 $PAGE->navbar->add($title);
 
-$actions = new header_actions(get_string('management_team_actions', 'tool_murelation'));
+$actions = new header_actions(get_string('management_framework_actions', 'tool_murelation'));
 
 if (uimode_supervisors::can_bulk_create($framework, $syscontext)) {
     $subordinatestitle = format_string($framework->subordinatestitle);

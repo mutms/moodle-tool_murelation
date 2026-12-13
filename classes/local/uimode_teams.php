@@ -67,9 +67,9 @@ final class uimode_teams {
     }
 
     /**
-     * Update existing team.
+     * Delete team.
      *
-     * @param int $id
+     * @param int $id supervisor id
      * @return void
      */
     public static function team_delete(int $id): void {
@@ -83,7 +83,6 @@ final class uimode_teams {
             throw new coding_exception('Framework is not compatible with Teams mode');
         }
 
-        supervisor::team_cohort_delete($supervisor->id);
         supervisor::delete($supervisor->id);
     }
 
@@ -151,7 +150,7 @@ final class uimode_teams {
      *
      * @param stdClass $framework
      * @param stdClass $supervisor
-     * @return \context either system or tenant context for Teams mode; user context for Supervisors mode.
+     * @return \context system or tenant context
      */
     public static function get_team_context(stdClass $framework, stdClass $supervisor): \context {
         if ($framework->uimode != framework::UIMODE_TEAMS) {
@@ -169,7 +168,7 @@ final class uimode_teams {
     }
 
     /**
-     * Can current user create new supervisor in framework?
+     * Can current user create new team in framework?
      *
      * @param stdClass $framework framework record if available
      * @param \context $context system or tenant context
@@ -335,7 +334,7 @@ final class uimode_teams {
             }
             $isteacher = $iscourseteacher;
             if ($isteacher && mulib::is_mutenancy_active() && $coursecontext && $coursecontext->tenantid) {
-                // Do not allow peaking into global and other tenant teams from tenant courses.
+                // Do not allow peeking into global and other tenant teams from tenant courses.
                 if ($coursecontext->tenantid != $team->tenantid) {
                     $isteacher = false;
                 }

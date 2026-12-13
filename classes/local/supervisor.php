@@ -57,7 +57,7 @@ final class supervisor {
                 throw new \invalid_parameter_exception('subordinate subuserid is required');
             }
             if (isset($data->subuserids)) {
-                debugging('subuserids data property is not meant to be use in Supervisors mode', DEBUG_DEVELOPER);
+                debugging('subuserids data property is not meant to be used in Supervisors mode', DEBUG_DEVELOPER);
             }
             $subuser = $DB->get_record('user', ['id' => $data->subuserid, 'deleted' => 0, 'confirmed' => 1], '*', MUST_EXIST);
             if (mulib::is_mutenancy_active()) {
@@ -116,7 +116,7 @@ final class supervisor {
                 }
             }
             if (isset($data->subuserid)) {
-                debugging('subuserid data property is not meant to be use in Teams mode', DEBUG_DEVELOPER);
+                debugging('subuserid data property is not meant to be used in Teams mode', DEBUG_DEVELOPER);
             }
         } else {
             throw new coding_exception('invalid framework uimode');

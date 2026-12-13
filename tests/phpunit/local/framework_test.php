@@ -125,7 +125,7 @@ final class framework_test extends \advanced_testcase {
             $this->fail('Exception expected');
         } catch (\core\exception\moodle_exception $ex) {
             $this->assertInstanceOf(\invalid_parameter_exception::class, $ex);
-            $this->assertSame('Invalid parameter value detected (frameword idnumber must be unique)', $ex->getMessage());
+            $this->assertSame('Invalid parameter value detected (framework idnumber must be unique)', $ex->getMessage());
         }
 
         try {

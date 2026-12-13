@@ -19,7 +19,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * Framework teams members.
+ * Team members of a framework.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda

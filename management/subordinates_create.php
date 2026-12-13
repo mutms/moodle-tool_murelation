@@ -18,7 +18,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * Create a team.
+ * Bulk create subordinates of a supervisor.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda

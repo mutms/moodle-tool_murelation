@@ -18,7 +18,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * Add subordinate position.
+ * Add or change supervisor of a subordinate.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda

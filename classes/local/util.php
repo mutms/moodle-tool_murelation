@@ -20,7 +20,7 @@
 namespace tool_murelation\local;
 
 /**
- * Utility class for relation.
+ * Utility class for supervisors and teams.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda
@@ -28,7 +28,7 @@ namespace tool_murelation\local;
  */
 final class util {
     /**
-     * Cache existence of programs.
+     * Cache existence of relation frameworks.
      */
     public static function fix_murelation_active(): void {
         global $DB;
@@ -38,7 +38,7 @@ final class util {
     }
 
     /**
-     * Are any programs present?
+     * Are any relation frameworks present?
      *
      * @return bool
      */

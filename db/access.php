@@ -47,7 +47,7 @@ $capabilities = [
     ],
     /* View all supervisors and subordinates of a user in Supervisors mode, team membership in Teams mode. */
     'tool/murelation:viewpositions' => [
-        'captype' => 'write',
+        'captype' => 'read',
         'riskbitmask' => RISK_PERSONAL,
         'contextlevel' => CONTEXT_USER, // System and tenant for team; user context for supervisors.
         'archetypes' => [

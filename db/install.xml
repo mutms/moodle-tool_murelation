@@ -12,7 +12,7 @@
         <FIELD NAME="description" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Description of the framework intended use"/>
         <FIELD NAME="descriptionformat" TYPE="int" LENGTH="2" NOTNULL="true" SEQUENCE="false"/>
         <FIELD NAME="uimode" TYPE="int" LENGTH="2" NOTNULL="true" SEQUENCE="false" COMMENT="1 means Supervisors mode, 2 means Teams mode - cannot be changed"/>
-        <FIELD NAME="visibility" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="0 means hidden, 1 means position managers, 2 means supervisors and subordinates, 3 means also course teachers, 4 means everybody"/>
+        <FIELD NAME="visibility" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="0 means hidden, 1 means position managers, 2 means also supervisors and course teachers, 3 means also subordinates, 4 means everybody"/>
         <FIELD NAME="alltenants" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="1" SEQUENCE="false" COMMENT="1 means available for new supervisor positions in all tenants, 0 only in selected tenants."/>
         <FIELD NAME="managecohortid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="If set cohort membership and capability is required to edit supervisors/teams and subordinates"/>
         <FIELD NAME="supervisortitle" TYPE="char" LENGTH="254" NOTNULL="true" SEQUENCE="false" COMMENT="Designation of supervisor entity or team of subordinates - Classroom A, Teacher, Manager"/>
@@ -57,7 +57,7 @@
         <FIELD NAME="teamname" TYPE="char" LENGTH="254" NOTNULL="false" SEQUENCE="false" COMMENT="Team name - required in team mode, optional otherwise - always NULL in Supervisors mode"/>
         <FIELD NAME="teamidnumber" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="External team identifier - globally unique, always NULL in Supervisors mode"/>
         <FIELD NAME="teamcohortid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Team cohort for all subordinates aka team members, always NULL in Supervisors mode"/>
-        <FIELD NAME="supmanaged" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 means supervisor may add and remove team members if the have viewpositions permission, 0 means only standard position management permissions apply, not used in Supervisors mode"/>
+        <FIELD NAME="supmanaged" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 means supervisor may add and remove team members if they have viewpositions permission, 0 means only standard position management permissions apply, not used in Supervisors mode"/>
         <FIELD NAME="maxsubordinates" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Maximum number of subordinates in team, null means no limit, always 1 in Supervisors mode"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Supervisor user id - NULL if position not assigned, required in Supervisors mode"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>

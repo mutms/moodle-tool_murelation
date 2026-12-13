@@ -83,10 +83,10 @@ final class uimode_supervisors {
     }
 
     /**
-     * Bulk create supervisor positions.
+     * Bulk create subordinates of one supervisor.
      *
      * @param stdClass $data
-     * @return array of supervisors
+     * @return array supervisor records
      */
     public static function bulk_create(stdClass $data): array {
         global $DB;
@@ -117,7 +117,7 @@ final class uimode_supervisors {
      * Can current user add and remove supervisors of given subordinate user?
      *
      * @param stdClass $framework framework record if available
-     * @param int $subuserid team record
+     * @param int $subuserid subordinate user id
      * @return bool
      */
     public static function can_manage_subordinate(stdClass $framework, int $subuserid): bool {

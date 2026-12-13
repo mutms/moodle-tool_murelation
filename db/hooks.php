@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * User relations and teams hook callbacks.
+ * Supervisors and teams hook callbacks.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda

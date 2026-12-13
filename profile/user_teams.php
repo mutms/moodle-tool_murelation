@@ -79,7 +79,7 @@ if ($user->id == $USER->id) {
 } else {
     $pagetitle = get_string('teams_supervised', 'tool_murelation');
     $PAGE->set_title($pagetitle);
-    $PAGE->navbar->add($pagetitle, 'tool_murelation');
+    $PAGE->navbar->add($pagetitle);
 }
 
 echo $OUTPUT->header();

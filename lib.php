@@ -18,7 +18,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * User relations and teams core integration functions.
+ * Supervisors and teams core integration functions.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda

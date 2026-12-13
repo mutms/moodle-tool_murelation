@@ -71,7 +71,7 @@ final class framework {
             $record->idnumber = null;
         } else {
             if ($DB->record_exists_select('tool_murelation_framework', "LOWER(idnumber) = LOWER(?)", [$data->idnumber])) {
-                throw new \invalid_parameter_exception('frameword idnumber must be unique');
+                throw new \invalid_parameter_exception('framework idnumber must be unique');
             }
             $record->idnumber = $data->idnumber;
         }

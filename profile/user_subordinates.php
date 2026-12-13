@@ -18,7 +18,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * User subordinates.
+ * Subordinates of a user in Supervisors mode.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda
@@ -87,7 +87,7 @@ if ($user->id == $USER->id) {
 } else {
     $pagetitle = get_string('subordinates', 'tool_murelation');
     $PAGE->set_title($pagetitle);
-    $PAGE->navbar->add($pagetitle, 'tool_murelation');
+    $PAGE->navbar->add($pagetitle);
 }
 
 echo $OUTPUT->header();

@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * User relations and teams settings.
+ * Supervisors and teams settings.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda

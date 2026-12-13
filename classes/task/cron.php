@@ -19,7 +19,7 @@
 namespace tool_murelation\task;
 
 /**
- * Multi-tenancy cron task.
+ * Supervisors and teams cron task.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda
@@ -37,7 +37,7 @@ class cron extends \core\task\scheduled_task {
     }
 
     /**
-     * Run task for all program cron stuff.
+     * Periodic cleanup of relation data.
      */
     public function execute() {
         if (!\tool_murelation\local\util::is_murelation_active()) {

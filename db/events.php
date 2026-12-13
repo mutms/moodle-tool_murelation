@@ -17,7 +17,7 @@
 // phpcs:disable moodle.Files.BoilerplateComment.CommentEndedTooSoon
 
 /**
- * User relations and teams event observers.
+ * Supervisors and teams event observers.
  *
  * @package     tool_murelation
  * @copyright   2025 Petr Skoda

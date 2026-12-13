@@ -20,7 +20,7 @@
 use tool_murelation\local\framework;
 
 /**
- * Teams and supervisors test data generator.
+ * Supervisors and teams test data generator.
  *
  * @package     tool_murelation
  * @copyright   2025 Petr Skoda

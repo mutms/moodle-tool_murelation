@@ -27,7 +27,7 @@ use tool_mulib\muform\form;
 use tool_murelation\picker\user\subordinates_create_subuserids;
 
 /**
- * Create team.
+ * Bulk create subordinates of a supervisor.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda

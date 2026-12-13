@@ -18,7 +18,7 @@
 // phpcs:disable moodle.Files.LineLength.TooLong
 
 /**
- * Relation frameworks.
+ * Relation framework details.
  *
  * @package    tool_murelation
  * @copyright  2025 Petr Skoda
