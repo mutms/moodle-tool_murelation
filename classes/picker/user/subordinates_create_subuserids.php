@@ -66,7 +66,7 @@ final class subordinates_create_subuserids extends \tool_mulib\picker\user\base 
         if (!uimode_supervisors::can_bulk_create($this->framework, $this->context)) {
             throw new \core\exception\invalid_parameter_exception('Cannot bulk create subordinates');
         }
-        $this->options = ['notsubordinate' => true, 'notuserid' => $supuserid];
+        $this->options = ['notsubordinate' => true, 'notuserid' => $supuserid, 'allowedtenants' => true];
     }
 
     #[\Override]

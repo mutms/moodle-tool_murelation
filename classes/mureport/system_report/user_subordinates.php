@@ -65,18 +65,26 @@ final class user_subordinates extends system_report {
         return \core\context\user::instance($user->id);
     }
 
+    /**
+     * Returns context where viewing of positions of the supervisor is controlled.
+     *
+     * @return \core\context
+     */
+    private function get_positions_context(): \core\context {
+        $user = $this->get_constraint_record('user', 'userid');
+        if (\tool_mulib\local\mulib::is_mutenancy_active() && $user->tenantid) {
+            return \context_tenant::instance($user->tenantid);
+        }
+        return \core\context\system::instance();
+    }
+
     #[\Override]
     protected function check_access(): void {
         global $USER;
         if ($this->get_context()->instanceid == $USER->id) {
             return;
         }
-        $user = $this->get_constraint_record('user', 'userid');
-        if (\tool_mulib\local\mulib::is_mutenancy_active() && $user->tenantid) {
-            require_capability('tool/murelation:viewpositions', \context_tenant::instance($user->tenantid));
-        } else {
-            require_capability('tool/murelation:viewpositions', \core\context\system::instance());
-        }
+        require_capability('tool/murelation:viewpositions', $this->get_positions_context());
     }
 
     #[\Override]
@@ -113,6 +121,16 @@ final class user_subordinates extends system_report {
     #[\Override]
     protected function apply_constraints(): void {
         $this->add_constraint_restriction('userid', 'supervisor', 'userid');
+
+        // Supervisors without the capability to view positions see only frameworks visible to supervisors.
+        $visibility = framework_util::VISIBILITY_MANAGERS;
+        if (!has_capability('tool/murelation:viewpositions', $this->get_positions_context())) {
+            $visibility = framework_util::VISIBILITY_SUPERVISORS;
+        }
+        $this->add_restriction(
+            new sql('framework.visibility >= :subvisibility', ['subvisibility' => $visibility]),
+            ['framework']
+        );
     }
 
     #[\Override]

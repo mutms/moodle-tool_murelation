@@ -190,6 +190,13 @@ final class subordinates_create_subuserids_test extends \advanced_testcase {
         $source = new subordinates_create_subuserids((int)$framework1->id, (int)$tenant2->id, (int)$user0->id);
         $result = $this->search($source, '');
         $this->assertSame([(int)$user2->id], array_keys($result));
+        // Users from tenants not allowed in framework are not candidates.
+        $this->setAdminUser();
+        $framework1 = framework::update((object)['id' => $framework1->id, 'alltenants' => 0, 'tenantids' => [$tenant1->id]]);
+        $this->setUser($manager);
+        $source = new subordinates_create_subuserids((int)$framework1->id, 0, (int)$user0->id);
+        $result = $this->search($source, '');
+        $this->assertSame([(int)$manager->id, (int)$admin->id, (int)$user1->id], array_keys($result));
     }
 
     public function test_label_identity(): void {

@@ -22,3 +22,5 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 ### Fixed
 
 - remove action was missing or failing with an error in the list of all team members of a framework
+- bulk adding of subordinates did not check all framework management settings
+- framework visibility setting was not applied to the list of own subordinates

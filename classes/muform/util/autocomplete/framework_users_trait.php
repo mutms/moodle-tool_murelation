@@ -40,6 +40,7 @@ trait framework_users_trait {
      * @param string $role 'supervisor' or 'subordinate'
      * @param array $options notsubordinate (bool) skip users already subordinates in the framework,
      *      notuserid (int) skip one user, activeonly (bool) skip suspended users,
+     *      allowedtenants (bool) skip users from tenants not allowed in the framework,
      *      currentuserid (int) user that is always a candidate, whatever changed since
      * @return sql
      */
@@ -60,6 +61,16 @@ trait framework_users_trait {
         }
         if (!empty($options['notuserid'])) {
             $conditions[] = new sql("u.id <> ?", [$options['notuserid']]);
+        }
+        if (!empty($options['allowedtenants']) && !$framework->alltenants && \tool_mulib\local\mulib::is_mutenancy_active()) {
+            $conditions[] = new sql(
+                "(u.tenantid IS NULL OR EXISTS (
+                    SELECT 'x'
+                      FROM {tool_murelation_tenant_allow} fta
+                     WHERE fta.frameworkid = ? AND fta.tenantid = u.tenantid
+                ))",
+                [$framework->id]
+            );
         }
         if (!empty($options['activeonly'])) {
             $conditions[] = new sql("u.suspended = 0");

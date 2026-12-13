@@ -153,6 +153,7 @@ final class uimode_supervisors_test extends \advanced_testcase {
         $framework1 = $generator->create_framework(['uimode' => framework::UIMODE_SUPERVISORS]);
         $framework2 = $generator->create_framework(['uimode' => framework::UIMODE_TEAMS]);
 
+        $this->setAdminUser();
         $supervisors = uimode_supervisors::bulk_create((object)[
             'frameworkid' => $framework1->id,
             'supuserid' => $user1->id,
@@ -183,6 +184,24 @@ final class uimode_supervisors_test extends \advanced_testcase {
         $this->assertSame('0', $supervisor->supmanaged);
         $this->assertSame('1', $supervisor->maxsubordinates);
         $subordinate = $DB->get_record('tool_murelation_subordinate', ['supervisorid' => $supervisor->id, 'userid' => $user3->id], '*', MUST_EXIST);
+
+        // Each subordinate is verified, users outside of subordinate cohort are rejected.
+        $cohort = $this->getDataGenerator()->create_cohort();
+        $framework3 = $generator->create_framework([
+            'uimode' => framework::UIMODE_SUPERVISORS,
+            'subordinatecohortid' => $cohort->id,
+        ]);
+        try {
+            uimode_supervisors::bulk_create((object)[
+                'frameworkid' => $framework3->id,
+                'supuserid' => $user1->id,
+                'subuserids' => [$user4->id],
+            ]);
+            $this->fail('Exception expected');
+        } catch (\core\exception\moodle_exception $ex) {
+            $this->assertInstanceOf(invalid_parameter_exception::class, $ex);
+        }
+        $this->assertFalse($DB->record_exists('tool_murelation_subordinate', ['frameworkid' => $framework3->id]));
     }
 
     public function test_can_manage_subordinate(): void {
@@ -370,6 +389,19 @@ final class uimode_supervisors_test extends \advanced_testcase {
         $this->setUser($user2);
         $this->assertFalse(uimode_supervisors::can_bulk_create($framework1, $syscontext));
 
+        // Management may be restricted to cohort members, admins are exempt.
+        $cohort = $this->getDataGenerator()->create_cohort();
+        $framework3 = $generator->create_framework([
+            'uimode' => framework::UIMODE_SUPERVISORS,
+            'managecohortid' => $cohort->id,
+        ]);
+        $this->setUser($user1);
+        $this->assertFalse(uimode_supervisors::can_bulk_create($framework3, $syscontext));
+        cohort_add_member($cohort->id, $user1->id);
+        $this->assertTrue(uimode_supervisors::can_bulk_create($framework3, $syscontext));
+        $this->setAdminUser();
+        $this->assertTrue(uimode_supervisors::can_bulk_create($framework3, $syscontext));
+
         if (!mulib::is_mutenancy_available()) {
             return;
         }
@@ -393,6 +425,17 @@ final class uimode_supervisors_test extends \advanced_testcase {
         $this->setUser($user3);
         $this->assertTrue(uimode_supervisors::can_bulk_create($framework1, $tenantcontext1));
         $this->assertFalse(uimode_supervisors::can_bulk_create($framework1, $tenantcontext2));
+
+        // Tenants may be restricted in framework.
+        $framework4 = $generator->create_framework([
+            'uimode' => framework::UIMODE_SUPERVISORS,
+            'alltenants' => 0,
+            'tenantids' => [$tenant2->id],
+        ]);
+        $this->setUser($user1);
+        $this->assertFalse(uimode_supervisors::can_bulk_create($framework4, $tenantcontext1));
+        $this->assertTrue(uimode_supervisors::can_bulk_create($framework4, $tenantcontext2));
+        $this->assertTrue(uimode_supervisors::can_bulk_create($framework4, $syscontext));
     }
 
     public function test_get_visible_frameworks(): void {

@@ -91,9 +91,14 @@ final class uimode_supervisors {
     public static function bulk_create(stdClass $data): array {
         global $DB;
 
+        $framework = $DB->get_record('tool_murelation_framework', ['id' => $data->frameworkid], '*', MUST_EXIST);
+
         $result = [];
         $trans = $DB->start_delegated_transaction();
         foreach ($data->subuserids as $subuserid) {
+            if (!self::can_manage_subordinate($framework, (int)$subuserid)) {
+                throw new invalid_parameter_exception('Cannot manage subordinate');
+            }
             $d = (object)[
                 'frameworkid' => $data->frameworkid,
                 'userid' => $data->supuserid,
@@ -165,19 +170,23 @@ final class uimode_supervisors {
      * Can current user bulk create subordinates?
      *
      * @param stdClass $framework framework record if available
-     * @param \context $context system context only for now
+     * @param \context $context system or tenant context
      * @return bool
      */
     public static function can_bulk_create(stdClass $framework, \context $context): bool {
+        global $DB, $USER;
+
         if ($framework->uimode != framework::UIMODE_SUPERVISORS) {
             throw new invalid_parameter_exception('Framework is not compatible with Supervisors mode');
         }
 
+        $tenantid = null;
         if ($context->contextlevel !== CONTEXT_SYSTEM) {
             if (!mulib::is_mutenancy_active() || $context->contextlevel !== CONTEXT_TENANT) {
-                debugging('Invalid context for team creation', DEBUG_DEVELOPER);
+                debugging('Invalid context for bulk subordinate creation', DEBUG_DEVELOPER);
                 return false;
             }
+            $tenantid = $context->tenantid;
         }
 
         if (!has_capability('tool/murelation:viewpositions', $context)) {
@@ -187,7 +196,22 @@ final class uimode_supervisors {
             return false;
         }
 
-        return true;
+        if ($tenantid && !$framework->alltenants) {
+            if (!$DB->record_exists('tool_murelation_tenant_allow', ['frameworkid' => $framework->id, 'tenantid' => $tenantid])) {
+                return false;
+            }
+        }
+
+        if (!$framework->managecohortid) {
+            return true;
+        }
+
+        if (is_siteadmin()) {
+            // Cohort manager restriction is ignored for admins.
+            return true;
+        }
+
+        return $DB->record_exists('cohort_members', ['cohortid' => $framework->managecohortid, 'userid' => $USER->id]);
     }
 
     /**

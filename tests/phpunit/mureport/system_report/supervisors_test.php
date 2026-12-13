@@ -120,6 +120,21 @@ final class supervisors_test extends \advanced_testcase {
             $this->assertInstanceOf(\core\exception\required_capability_exception::class, $ex);
         }
 
+        // Supervisors see only frameworks visible to supervisors, managers see all except hidden.
+        framework::update((object)['id' => $framework->id, 'visibility' => framework::VISIBILITY_MANAGERS]);
+        $rows = $this->get_rows(\tool_murelation\mureport\system_report\user_subordinates::make_instance((int)$manager->id));
+        $this->assertSame([], $rows);
+        $this->setAdminUser();
+        $rows = $this->get_rows(\tool_murelation\mureport\system_report\user_subordinates::make_instance((int)$manager->id));
+        $this->assertSame(['Anna Alpha', 'Bob Beta'], $this->get_texts($rows, 'auser:fullname'));
+        framework::update((object)['id' => $framework->id, 'visibility' => framework::VISIBILITY_HIDDEN]);
+        $rows = $this->get_rows(\tool_murelation\mureport\system_report\user_subordinates::make_instance((int)$manager->id));
+        $this->assertSame([], $rows);
+        framework::update((object)['id' => $framework->id, 'visibility' => framework::VISIBILITY_SUPERVISORS]);
+        $this->setUser($manager);
+        $rows = $this->get_rows(\tool_murelation\mureport\system_report\user_subordinates::make_instance((int)$manager->id));
+        $this->assertSame(['Anna Alpha', 'Bob Beta'], $this->get_texts($rows, 'auser:fullname'));
+
         $this->setAdminUser();
         $this->expectException(\core\exception\invalid_parameter_exception::class);
         \tool_murelation\mureport\system_report\framework_subordinates::make_instance((int)$teams->id)->require_access();
