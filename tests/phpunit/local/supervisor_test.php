@@ -437,6 +437,18 @@ final class supervisor_test extends \advanced_testcase {
         $this->assertSame(null, $supervisor->teamcohortid);
         $this->assertSame('0', $supervisor->supmanaged);
         $this->assertSame('1', $supervisor->maxsubordinates);
+
+        $subordinate = $DB->get_record('tool_murelation_subordinate', ['supervisorid' => $supervisor->id], '*', MUST_EXIST);
+        try {
+            supervisor::update((object)[
+                'id' => $supervisor->id,
+                'userid' => $subordinate->userid,
+            ]);
+            $this->fail('Exception expected');
+        } catch (\core\exception\moodle_exception $ex) {
+            $this->assertInstanceOf(\invalid_parameter_exception::class, $ex);
+            $this->assertStringContainsString('supervisor cannot be own subordinate in supervisors mode', $ex->getMessage());
+        }
     }
 
     public function test_update_teams(): void {
@@ -631,6 +643,20 @@ final class supervisor_test extends \advanced_testcase {
         $this->assertTrue($DB->record_exists('tool_murelation_subordinate', ['supervisorid' => $supervisor2b->id]));
         $this->assertCount(2, $DB->get_records('role_assignments', ['roleid' => $roleid1]));
         $this->assertCount(1, $DB->get_records('role_assignments', ['roleid' => $roleid2]));
+
+        $supervisor3 = supervisor::create((object)[
+            'frameworkid' => $framework1->id,
+            'teamname' => 'team 3',
+            'userid' => $user2->id,
+            'subuserids' => [$user3->id],
+            'teamcohortcreate' => 1,
+        ]);
+        $this->assertNotNull($supervisor3->teamcohortid);
+        $this->assertTrue($DB->record_exists('cohort', ['id' => $supervisor3->teamcohortid]));
+        supervisor::delete($supervisor3->id);
+        $this->assertFalse($DB->record_exists('tool_murelation_supervisor', ['id' => $supervisor3->id]));
+        $this->assertFalse($DB->record_exists('cohort', ['id' => $supervisor3->teamcohortid]));
+        $this->assertFalse($DB->record_exists('cohort_members', ['cohortid' => $supervisor3->teamcohortid]));
     }
 
     public function test_user_deleted(): void {

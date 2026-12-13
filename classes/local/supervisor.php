@@ -192,6 +192,9 @@ final class supervisor {
             if (!$subuser) {
                 throw new coding_exception('Invalid subordinate user detected for supervisor: ' . $oldsupervisor->id);
             }
+            if (isset($record->userid) && $record->userid == $subuser->id) {
+                throw new \invalid_parameter_exception('supervisor cannot be own subordinate in supervisors mode');
+            }
             if (mulib::is_mutenancy_active()) {
                 // Fix tenant if user moved and event missed.
                 if ($oldsupervisor->tenantid !== $subuser->tenantid) {
@@ -340,12 +343,13 @@ final class supervisor {
 
         $framework = $DB->get_record('tool_murelation_framework', ['id' => $supervisor->frameworkid]);
 
-        $DB->delete_records('tool_murelation_subordinate', ['supervisorid' => $supervisor->id]);
-        $DB->delete_records('tool_murelation_supervisor', ['id' => $supervisor->id]);
-
         if ($framework && $framework->uimode == framework::UIMODE_TEAMS) {
+            // Must be done before the supervisor record is deleted.
             self::team_cohort_delete($supervisor->id);
         }
+
+        $DB->delete_records('tool_murelation_subordinate', ['supervisorid' => $supervisor->id]);
+        $DB->delete_records('tool_murelation_supervisor', ['id' => $supervisor->id]);
 
         role_unassign_all(['component' => 'tool_murelation', 'itemid' => $supervisor->id]);
 

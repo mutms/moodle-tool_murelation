@@ -25,3 +25,5 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 - adding of team members from a cohort failed when some cohort members were in other teams of the same framework
 - bulk adding of subordinates did not check all framework management settings
 - framework visibility setting was not applied to the list of own subordinates
+- team cohort was not deleted together with the team
+- supervisor could be changed to own subordinate in supervisors mode

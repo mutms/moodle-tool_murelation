@@ -20,6 +20,7 @@
 namespace tool_murelation\local;
 
 use stdClass;
+use tool_mulib\local\mudb;
 use tool_mulib\local\sql;
 
 /**
@@ -78,9 +79,24 @@ final class subordinate {
             'teamposition' => $teamposition,
             'timecreated' => time(),
         ];
-        $record->id = $DB->insert_record('tool_murelation_subordinate', $record);
+        // Concurrent requests may add the same user, the unique index decides.
+        $inserted = mudb::insert_record_if_missing('tool_murelation_subordinate', $record, ['frameworkid', 'userid']);
+        $subordinate = $DB->get_record('tool_murelation_subordinate', ['frameworkid' => $framework->id, 'userid' => $user->id], '*', MUST_EXIST);
+        if (!$inserted) {
+            $trans->allow_commit();
+            if ($subordinate->supervisorid == $supervisor->id) {
+                return $subordinate;
+            }
+            throw new \core\exception\invalid_parameter_exception('subordinate already has other supervisor');
+        }
 
-        $subordinate = $DB->get_record('tool_murelation_subordinate', ['id' => $record->id]);
+        if ($supervisor->maxsubordinates) {
+            // Concurrent requests may exceed the limit, the transaction is rolled back.
+            $count = $DB->count_records('tool_murelation_subordinate', ['supervisorid' => $supervisor->id]);
+            if ($count > $supervisor->maxsubordinates) {
+                $trans->rollback(new \core\exception\invalid_parameter_exception('subordinate limit was already reached'));
+            }
+        }
 
         supervisor::sync_roles($supervisor->id);
 
