@@ -345,6 +345,8 @@ final class uimode_teams_test extends \advanced_testcase {
 
     public function test_members_create(): void {
         global $DB;
+        // Transaction rollback is tested.
+        $this->preventResetByRollback();
 
         /** @var \tool_murelation_generator $generator */
         $generator = $this->getDataGenerator()->get_plugin_generator('tool_murelation');
@@ -422,6 +424,23 @@ final class uimode_teams_test extends \advanced_testcase {
             $this->assertInstanceOf(coding_exception::class, $ex);
             $this->assertSame('Coding error detected, it must be fixed by a programmer: Framework is not compatible with Teams mode', $ex->getMessage());
         }
+
+        // Nothing is added if any user cannot be added.
+        $team2 = uimode_teams::team_create((object)[
+            'frameworkid' => $supervisor->frameworkid,
+            'teamname' => 'Other team',
+        ]);
+        $user5 = $this->getDataGenerator()->create_user();
+        try {
+            uimode_teams::members_create((object)[
+                'supervisorid' => $team2->id,
+                'subuserids' => [$user5->id, $user2->id],
+            ]);
+            $this->fail('Exception expected');
+        } catch (\core\exception\moodle_exception $ex) {
+            $this->assertInstanceOf(invalid_parameter_exception::class, $ex);
+        }
+        $this->assertCount(0, $DB->get_records('tool_murelation_subordinate', ['supervisorid' => $team2->id]));
 
         try {
             uimode_teams::members_create((object)[

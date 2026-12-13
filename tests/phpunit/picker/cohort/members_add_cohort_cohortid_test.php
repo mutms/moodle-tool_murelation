@@ -295,12 +295,13 @@ final class members_add_cohort_cohortid_test extends \advanced_testcase {
 
         $this->setUser($manager);
 
+        // Members of other teams in the same framework are not candidates.
         $this->assertEquals(
-            [$user0->id, $user1->id, $user2->id],
+            [$user0->id, $user2->id],
             members_add_cohort_cohortid::get_candidates($supervisor1->id, $cohort0->id)
         );
         $this->assertEquals(
-            [$user1->id, $user2->id, $user3->id],
+            [$user2->id, $user3->id],
             members_add_cohort_cohortid::get_candidates($supervisor1->id, $cohort2->id)
         );
         $this->assertEquals(
@@ -364,7 +365,7 @@ final class members_add_cohort_cohortid_test extends \advanced_testcase {
         cohort_add_member($cohort4->id, $tuser2->id);
 
         $this->assertEquals(
-            [$user0->id, $user1->id, $user2->id, $tuser1->id, $tuser2->id],
+            [$user0->id, $user2->id, $tuser1->id, $tuser2->id],
             members_add_cohort_cohortid::get_candidates($supervisor1->id, $cohort0->id)
         );
 
@@ -550,14 +551,15 @@ final class members_add_cohort_cohortid_test extends \advanced_testcase {
 
         $supervisor1 = \tool_murelation\local\supervisor::update((object)[
             'id' => $supervisor1->id,
-            'maxsubordinates' => 2,
+            'maxsubordinates' => 1,
         ]);
         $source = new members_add_cohort_cohortid((int)$supervisor1->id);
         $value = (string)$cohort0->id;
         $this->assertSame('Subordinates limit reached', $source->validate([$value])[$value] ?? null);
+        // Members of other teams in the same framework are not counted.
         $supervisor1 = \tool_murelation\local\supervisor::update((object)[
             'id' => $supervisor1->id,
-            'maxsubordinates' => 3,
+            'maxsubordinates' => 2,
         ]);
         $source = new members_add_cohort_cohortid((int)$supervisor1->id);
         $value = (string)$cohort0->id;

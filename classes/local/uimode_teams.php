@@ -111,10 +111,16 @@ final class uimode_teams {
         ];
 
         $result = [];
-        foreach ($data->subuserids as $userid) {
-            $d->userid = $userid;
-            $subordinate = subordinate::create($d);
-            $result[$subordinate->id] = $subordinate;
+        $trans = $DB->start_delegated_transaction();
+        try {
+            foreach ($data->subuserids as $userid) {
+                $d->userid = $userid;
+                $subordinate = subordinate::create($d);
+                $result[$subordinate->id] = $subordinate;
+            }
+            $trans->allow_commit();
+        } catch (\Throwable $ex) {
+            $trans->rollback($ex);
         }
 
         return $result;

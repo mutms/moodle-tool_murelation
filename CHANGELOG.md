@@ -23,5 +23,6 @@ The format of this change log follows the advice given at [Keep a CHANGELOG](htt
 
 - remove action was missing or failing with an error in the list of all team members of a framework
 - removing of allowed tenant from a framework removed it from all other frameworks too
+- adding of team members from a cohort failed when some cohort members were in other teams of the same framework
 - bulk adding of subordinates did not check all framework management settings
 - framework visibility setting was not applied to the list of own subordinates

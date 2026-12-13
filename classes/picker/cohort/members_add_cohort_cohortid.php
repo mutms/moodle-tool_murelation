@@ -117,11 +117,11 @@ final class members_add_cohort_cohortid extends \tool_mulib\picker\cohort\base {
                FROM {user} u
                JOIN {cohort_members} cm ON cm.userid = u.id AND cm.cohortid = :cohortid
                /* cohortjoin */
-          LEFT JOIN {tool_murelation_subordinate} sub ON sub.userid = u.id AND sub.supervisorid = :supervisorid
+          LEFT JOIN {tool_murelation_subordinate} sub ON sub.userid = u.id AND sub.frameworkid = :frameworkid
               WHERE u.deleted = 0 AND u.confirmed = 1 AND sub.id IS NULL
                     /* tenantwhere */
            ORDER BY u.id ASC",
-            ['supervisorid' => $supervisor->id, 'cohortid' => $cohortid]
+            ['frameworkid' => $framework->id, 'cohortid' => $cohortid]
         ));
 
         if (mulib::is_mutenancy_active()) {
